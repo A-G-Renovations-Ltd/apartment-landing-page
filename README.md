@@ -14,7 +14,10 @@ No build step: plain HTML and one CSS file. Edit, then push.
 | `images/optimized/` | Andrius's photo, the award photo, commercial client photos, accreditation marks, partner logos. |
 | `images/on-site/` | The on-site photo of one of our fitters (shown in "The works" step). |
 | `images/reviews/` | Stevie Downard's four flat photos from their Google review (`full/` for the photo viewer, `low/` for the card). |
-| `images/placeholders/` | Marked placeholder images. Delete the folder once every placeholder is replaced. |
+| `images/placeholders/` | Placeholder images. No longer used by the gallery; `review-photo.webp` may still be. |
+| `images/videos/` | Poster frames for the three YouTube videos in the gallery (taken from the videos' own thumbnails). |
+| `images/kitchens/` | Three kitchen projects copied from the kitchen page (Ealing, Kensal, Croydon), same files. |
+| `images/bathrooms/` | Three bathroom projects copied from the bathroom page (Aldersbrook = Project-01, Hounslow = Project-06, Poplar = Project-08), renamed by area. |
 | `images/flats/` | Created by the photo script for real flat photos. |
 | `images/og-image.jpg` | The preview image shown when the link is shared (1200 x 630). |
 | `optimize_flat_photos.py` | Converts raw photos to AVIF and WebP at four sizes, removes all metadata including GPS, and writes a ready gallery tile. |
@@ -34,7 +37,11 @@ No build step: plain HTML and one CSS file. Edit, then push.
   2xx from Zapier. On failure the visitor sees a "call us" message and nothing is counted. Phone taps count as the
   phone conversion only on `apartment.ag-renovations.co.uk`.
 - **GA4 events** for funnel analysis: `form_step`, `contract_toggle`, `plan_select` and `plan_tour` (the floor plan),
-  `gallery_open`, `cta_click`.
+  `gallery_open`, `video_play`, `cta_click`.
+- **Gallery ("Our work across London"):** three groups of three tiles: video tours, kitchens, bathrooms. There are not
+  yet enough whole-flat photos, so the kitchen and bathroom projects come from the kitchen and bathroom pages. A video
+  tile shows a still; the YouTube player (privacy-enhanced `youtube-nocookie.com`) loads only when the visitor taps
+  it, inside the same viewer as the photos, and is removed when the viewer closes.
 - **The floor plan ("How a flat is rebuilt, stage by stage"):** seven stages (strip-out, new layout, electrics,
   plumbing and heating, plastering, kitchen and bathrooms, floors and carpentry, decorating and handover). The first
   time it is seen, the flat as it is draws itself; then the stages play like stories (pausable, with arrows, and
@@ -59,15 +66,14 @@ No build step: plain HTML and one CSS file. Edit, then push.
 
 ## Before the first launch
 
-1. **Placeholders:** three left, all gallery tiles. Each is marked `PLACEHOLDER` in `index.html` and outlined in red
-   dashes on the page. `(Select-String -Path index.html -Pattern "PLACEHOLDER").Count`
-   must return `0` before launch.
+1. **Placeholders:** none left (the three gallery placeholders were replaced by videos, kitchens and bathrooms).
+   `(Select-String -Path index.html -Pattern "PLACEHOLDER").Count` must return `0` before launch.
 2. **Subdomain:** `apartment.ag-renovations.co.uk` is a working name until the Keyword Planner check ("flat" vs
    "apartment"). It appears in `CNAME`, the canonical and `og:` tags, the schema `image`, and the phone-conversion
    hostname check in the script.
 3. **Review figures** checked live on the day: the page shows Google 5.0 from 60 and Trustpilot 4.7 from 48 (hero
    trust row and reviews section), the October catalogue figures.
-4. **Photo rights:** every gallery photo is a real A&G flat that A&G has the right to use; every review photo has the
+4. **Photo rights:** every gallery photo and video is real A&G work that A&G has the right to use; every review photo has the
    reviewer's permission (Stevie Downard: four photos). Areas only on captions, never streets or postcodes.
 5. **Wording written for this page, to confirm:** "doors, frames and skirting" (floors and carpentry stage), "Most
    London flats are leasehold" (before you start), and "Most of our full refurbishments include layout changes" (FAQ).
@@ -85,9 +91,9 @@ a tile opens that project's photos only. Pick 5 to 9 photos per project with no 
 1. Put the chosen photos in `photos-raw/<area>/` (git-ignored), e.g. `photos-raw/fulham/`, renamed so the cover photo
    sorts first. iPhone RAW (.DNG) and HEIC are fine.
 2. `pip install pillow rawpy pillow-heif`, then `python optimize_flat_photos.py fulham "Flat in Fulham"`.
-3. Paste the generated `project-fulham.html` inside `<div class="ptiles">` in the gallery in place of one placeholder
-   tile (delete the placeholder's comment and `<button>` together), write the cover alt text and the short line, then
-   deploy as usual.
+3. Add a "Flats" group to the gallery (an `<h3 class="gal-group">Flats</h3>` and its own `<div class="ptiles">`,
+   after "Video tours"), paste the generated `project-fulham.html` inside it, write the cover alt text and the short
+   line, then deploy as usual. Once there are three flats, the kitchen and bathroom groups can be cut back.
 
 ## Reviews on the page
 

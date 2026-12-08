@@ -26,9 +26,21 @@ No build step: plain HTML and one CSS file. Edit, then push.
 
 ## How the page works
 
-- **Hero:** three tap options ("Where are you with the flat?"). A tap records the answer and jumps straight to step 2
-  of the enquiry form. The arched frame shows the finished floor plan (original line art, labelled as an
-  illustration), so the hero needs no photo.
+- **Section order (Dec 2026 conversion pass):** hero, one contract, the floor plan, our work, reviews, the process,
+  before you start, accountability, the enquiry form, questions, closing. Results and reviews come before the process;
+  the two planning points (moving out, building approvals) come after it.
+- **Hero:** a small line saying what the page is in the words people search for ("London flat & apartment
+  renovation"), the headline, then three tap options ("Where are you with the flat?"). A tap records the answer and
+  jumps straight to step 2 of the enquiry form. Under the options: the Google rating and one line from HMM's review,
+  word for word, linking down to the reviews. The arched frame shows the finished floor plan (original line art,
+  labelled as an illustration), so the hero needs no photo. On phones and tablets the headline and the options come
+  first and the drawing after them, so the options are on the first screen.
+- **Calling:** the header phone number is a round call button on phones, and the phone bar at the bottom has "Call"
+  next to "Book a free site visit". Every `tel:` link counts as the phone conversion (live site only).
+- **A way to book** closes the one contract, floor plan, gallery, reviews and before-you-start sections (`.cta-foot`).
+- **Reviews on phones** are one swipe row, each quote cut to a few lines; the full text opens on Google.
+- **Beside the form:** three ticks under the button (free site visit, itemised proposal, no obligation) and the
+  opening of Luke Holland's review, word for word, under the form.
 - **Enquiry form:** three steps (where they are with the flat, preferred start, contact details). It posts to the same
   Zapier hook as the bathroom and kitchen pages with `project_type=Apartment Refurbishment` and
   `lead_source=Google Ads Apartment Landing Page`. The two answers are sent as `project_stage` and `start_timeline`,
@@ -71,8 +83,9 @@ No build step: plain HTML and one CSS file. Edit, then push.
 2. **Subdomain:** `apartment.ag-renovations.co.uk` is a working name until the Keyword Planner check ("flat" vs
    "apartment"). It appears in `CNAME`, the canonical and `og:` tags, the schema `image`, and the phone-conversion
    hostname check in the script.
-3. **Review figures** checked live on the day: the page shows Google 5.0 from 60 and Trustpilot 4.7 from 48 (hero
-   trust row and reviews section), the October catalogue figures.
+3. **Review figures** checked live on the day: the page shows Google 5.0 from 64 and Trustpilot 4.8 from 53, checked
+   on 8 December 2026. The Google figure appears in three places (under the hero options, the hero trust row and the
+   reviews section) and the Trustpilot figure in the reviews section; change them together.
 4. **Photo rights:** every gallery photo and video is real A&G work that A&G has the right to use; every review photo has the
    reviewer's permission (Stevie Downard: four photos). Areas only on captions, never streets or postcodes.
 5. **Wording written for this page, to confirm:** "doors, frames and skirting" (floors and carpentry stage), "Most
